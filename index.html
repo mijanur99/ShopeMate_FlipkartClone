@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopMate - Flipkart Style</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <header class="main-header blue-header">
+    <div class="container header-container">
+      <div class="logo">ShopMate</div>
+      <div class="search-bar">
+        <input type="text" id="searchBox" placeholder="Search for products, brands and more..." onkeyup="searchProducts()"/>
+      </div>
+      <nav class="nav-icons">
+        <button onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+        <button id="loginBtn" onclick="toggleLogin()">Login</button>
+      </nav>
+    </div>
+  </header>
+
+
+  <div class="hero-section">
+     <aside class="sidebar">
+      <h3>Filters</h3>
+      <select id="categoryFilter" onchange="filterProducts()">
+        <option value="all">All Categories</option>
+        <option value="clothing">Clothing</option>
+        <option value="electronics">Electronics</option>
+        <option value="books">Books</option>
+      </select>
+      <div class="filter-section">
+        <label>Price</label>
+        <input type="range" min="0" max="1000" onchange="filterByPrice(this.value)">
+      </div>
+    </aside>
+     <!-- Banner Slider  -->
+    <div class="banner-slider">
+      <img class="slide" src="assets/banner_img/bn1.png" alt="Banner 1" style="display:block;">
+      <img class="slide" src="assets/banner_img/bn2.png" alt="Banner 2" style="display:none;">
+      <img class="slide" src="assets/banner_img/bn3.png" alt="Banner 3" style="display:none;">
+    </div>
+  </div>
+
+ 
+  
+
+  <div class="container layout">
+    <main class="product-area">
+      <h2>Top Deals</h2>
+      <div class="product-grid">
+        <!-- Product cards will be rendered here -->
+      </div>
+    </main>
+  </div>
+
+
+
+
+
+
+
+
+  <!-- CART MODAL -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="toggleCart()">&times;</span>
+      <h2>Your Cart</h2>
+      <ul id="cart-items"></ul>
+      <p>Total: ₹<span id="cart-total">0</span></p>
+      <button onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="toggleLogin()">&times;</span>
+      <h2>Login</h2>
+      <form onsubmit="login(event)">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+      <p>New user? <a href="#" onclick="toggleRegister()">Register here</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="toggleRegister()">&times;</span>
+      <h2>Register</h2>
+      <form onsubmit="register(event)">
+        <input type="text" id="reg-name" placeholder="Full Name" required />
+        <input type="email" id="reg-email" placeholder="Email" required />
+        <input type="password" id="reg-password" placeholder="Password" required />
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+
+
+
+
+
+
+  <!-- ADMIN PANEL -->
+  <section id="admin" class="container">
+    <h2>Admin Panel</h2>
+    <form onsubmit="addProduct(event)">
+      <input type="text" id="prod-name" placeholder="Product Name" required />
+      <input type="text" id="prod-category" placeholder="Category" required />
+      <input type="number" id="prod-price" placeholder="Price" required />
+      <input type="url" id="prod-img" placeholder="Image URL" />
+      <button type="submit">Add Product</button>
+    </form>
+    <ul id="admin-product-list"></ul>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 ShopMate. Inspired by Flipkart. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

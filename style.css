@@ -1,0 +1,204 @@
+/* style.css */
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f1f3f6;
+  color: #212121;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HEADER */
+.main-header {
+  background-color: #2874f0;
+  padding: 0.5rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  color: white;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.search-bar input {
+  width: 400px;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 4px;
+}
+
+.nav-icons button {
+  margin-left: 10px;
+  background-color: white;
+  color: #2874f0;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.hero-section{
+    display: flex;
+}
+
+
+
+
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  gap: 1rem;
+}
+
+.sidebar {
+  width: 200px;
+  background: white;
+  padding: 1rem;
+  border-radius: 6px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.product-area {
+  flex: 1;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.product-card {
+  background: white;
+  padding: 1rem;
+  border-radius: 6px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+.product-card h4 {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.product-card p {
+  font-weight: bold;
+  color: green;
+}
+
+.product-card button {
+  margin-top: 0.5rem;
+  background-color: #2874f0;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* MODALS */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 6px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+}
+
+.modal-content .close {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-content input, .modal-content button {
+  width: 100%;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+
+/* Add to your CSS file or <style> section */
+/* ...existing code... */
+.banner-slider {
+  width: 100%;
+  max-width: 900px;
+  position: relative;
+  left:30px;
+  margin-top: 5px;
+  overflow: hidden;
+  height: 300px; /* Ensure the slider has a height */
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.banner-slider img.slide {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: opacity 0.5s;
+}
+/* ...existing code... */
+
+/* FOOTER */
+footer {
+  background-color: #2874f0;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* UTIL */
+.show {
+  display: flex !important;
+}
+
+
+/* #admin {
+  display: none;
+} */
